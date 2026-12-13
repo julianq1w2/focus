@@ -340,7 +340,8 @@
     .settings-pills {
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: center;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -351,11 +352,11 @@
       background-color: var(--pill-bg);
       border: 1px solid rgba(223, 220, 214, 0.75);
       border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 12.5px;
+      padding: 8px 12px;
+      font-size: 13px;
       color: var(--text-primary);
       cursor: pointer;
-      gap: 5px;
+      gap: 6px;
     }
 
     .pill-select-wrap select {
@@ -375,169 +376,8 @@
       flex-shrink: 0;
     }
 
-    .pill-divider {
-      width: 1px;
-      height: 20px;
-      background-color: var(--card-border);
-      margin: 0 2px;
-    }
-
-    .compact-toggle-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background-color: var(--pill-bg);
-      border: 1px solid rgba(223, 220, 214, 0.9);
-      border-radius: 8px;
-      padding: 7px 11px;
-      font-size: 12.5px;
-      font-weight: 500;
-      font-family: inherit;
-      color: var(--text-primary);
-      cursor: pointer;
-      margin-left: auto;
-    }
-
-    .compact-toggle-btn:active {
-      background-color: var(--btn-sec);
-    }
-
-    /* Compact Mode View */
-    .compact-view {
-      display: none;
-      width: 100%;
-      flex: 1;
-      align-items: center;
-      justify-content: center;
-    }
-
-    body.is-compact .app-header,
-    body.is-compact .main-view,
-    body.is-compact .settings-card {
-      display: none;
-    }
-
-    body.is-compact .compact-view {
-      display: flex;
-    }
-
-    .compact-card {
-      width: min(320px, 92vw);
-      background-color: var(--bg);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
-    }
-
-    .compact-body {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 18px;
-      gap: 14px;
-    }
-
-    .compact-left {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .compact-phase {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-secondary);
-    }
-
-    body.is-overtime .compact-phase {
-      color: var(--work-accent);
-    }
-
-    .compact-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background-color: var(--accent);
-    }
-
-    .compact-time {
-      font-size: 34px;
-      font-weight: 500;
-      font-variant-numeric: tabular-nums;
-      color: var(--text-primary);
-      line-height: 1.1;
-    }
-
-    body.is-overtime .compact-time {
-      color: var(--work-accent);
-    }
-
-    .compact-controls {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-
-    .compact-btn-primary {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: none;
-      background-color: var(--accent);
-      color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    .compact-btn-sec {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: none;
-      background-color: var(--btn-sec);
-      color: var(--text-primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    .compact-btn-break {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: none;
-      background-color: var(--break-accent);
-      color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    .compact-progress-track {
-      width: 100%;
-      height: 4px;
-      background-color: var(--track);
-    }
-
-    .compact-progress-fill {
-      height: 100%;
-      width: 0%;
-      background-color: var(--accent);
-      transition: width 0.25s ease;
-    }
-
     /* Small / Slide Over tweaks */
     @media (max-width: 420px) {
-      .pill-divider { display: none; }
-      .compact-toggle-btn { margin-left: 0; }
       .settings-pills { gap: 7px; }
       .today-worked { margin-bottom: 22px; }
     }
@@ -674,69 +514,6 @@
           </svg>
           <select id="cyclesSelect" aria-label="Anzahl Zyklen"></select>
         </label>
-
-        <div class="pill-divider"></div>
-
-        <button id="compactToggleBtn" class="compact-toggle-btn">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="4" width="20" height="16" rx="2.5"></rect>
-            <rect x="11" y="11" width="8" height="6" rx="1.2" fill="currentColor"></rect>
-          </svg>
-          <span>Kompakt</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- Compact View -->
-    <section class="compact-view" aria-label="Kompakt-Ansicht">
-      <div class="compact-card">
-        <div class="compact-body">
-          <div class="compact-left">
-            <div class="compact-phase">
-              <span class="compact-dot"></span>
-              <span id="compactPhaseText">Pomodoro 1/4</span>
-            </div>
-            <div id="compactTime" class="compact-time">25:00</div>
-          </div>
-
-          <div class="compact-controls">
-            <button id="compactPlayPauseBtn" class="compact-btn-primary" aria-label="Start / Pause">
-              <svg id="compactPlayIcon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-left: 1.5px;">
-                <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"></path>
-              </svg>
-              <svg id="compactPauseIcon" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                <rect x="6" y="4" width="4.5" height="16" rx="1.5"></rect>
-                <rect x="13.5" y="4" width="4.5" height="16" rx="1.5"></rect>
-              </svg>
-            </button>
-
-            <button id="compactSkipBtn" class="compact-btn-sec" aria-label="Überspringen">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M5 5.5v13a1 1 0 0 0 1.54.84l9.2-6.5a1 1 0 0 0 0-1.68l-9.2-6.5A1 1 0 0 0 5 5.5z"></path>
-                <rect x="17.5" y="5" width="2.4" height="14" rx="1.2"></rect>
-              </svg>
-            </button>
-
-            <button id="compactBreakBtn" class="compact-btn-break hidden" aria-label="Pause starten">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
-                <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
-              </svg>
-            </button>
-
-            <button id="expandBtn" class="compact-btn-sec" aria-label="Große Ansicht">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <polyline points="9 21 3 21 3 15"></polyline>
-                <line x1="21" y1="3" x2="14" y2="10"></line>
-                <line x1="3" y1="21" x2="10" y2="14"></line>
-              </svg>
-            </button>
-          </div>
-        </div>
-        <div class="compact-progress-track">
-          <div id="compactProgressFill" class="compact-progress-fill"></div>
-        </div>
       </div>
     </section>
   </div>
@@ -769,7 +546,6 @@
         overtimeSeconds: 0,
         isOvertime: false,
         isRunning: false,
-        isCompact: false,
         targetEndMs: null,
         hasPlayedOvertimeGong: false,
         todayDateKey: getTodayKey(),
@@ -1079,17 +855,7 @@
         cyclesSelect: document.getElementById('cyclesSelect'),
         workLabel: document.getElementById('workLabel'),
         breakLabel: document.getElementById('breakLabel'),
-        cyclesLabel: document.getElementById('cyclesLabel'),
-        compactToggleBtn: document.getElementById('compactToggleBtn'),
-        compactPhaseText: document.getElementById('compactPhaseText'),
-        compactTime: document.getElementById('compactTime'),
-        compactPlayPauseBtn: document.getElementById('compactPlayPauseBtn'),
-        compactPlayIcon: document.getElementById('compactPlayIcon'),
-        compactPauseIcon: document.getElementById('compactPauseIcon'),
-        compactSkipBtn: document.getElementById('compactSkipBtn'),
-        compactBreakBtn: document.getElementById('compactBreakBtn'),
-        expandBtn: document.getElementById('expandBtn'),
-        compactProgressFill: document.getElementById('compactProgressFill')
+        cyclesLabel: document.getElementById('cyclesLabel')
       };
 
       function populateSelect(select, options, suffix) {
@@ -1112,10 +878,8 @@
 
         document.body.classList.toggle('phase-break', state.phase === 'shortBreak');
         document.body.classList.toggle('is-overtime', state.isOvertime);
-        document.body.classList.toggle('is-compact', state.isCompact);
 
         el.timerDisplay.textContent = timeStr;
-        el.compactTime.textContent = timeStr;
 
         const progress = state.isOvertime
           ? 1
@@ -1124,7 +888,6 @@
             : 0;
         const pct = `${(progress * 100).toFixed(2)}%`;
         el.progressFill.style.width = pct;
-        el.compactProgressFill.style.width = pct;
 
         // Phase title & subtext
         if (state.phase === 'work') {
@@ -1142,15 +905,11 @@
                 ? 'Noch 1 in diesem Zyklus'
                 : `Noch ${rem} in diesem Zyklus`;
           }
-          el.compactPhaseText.textContent = state.isOvertime
-            ? 'Überzeit'
-            : `Pomodoro ${state.currentCycle}/${state.totalCycles}`;
         } else {
           el.phaseTitle.textContent = `Pause nach Pomodoro ${state.currentCycle}`;
           el.cycleSubtext.textContent = state.currentCycle >= state.totalCycles
             ? 'Zyklus abgeschlossen – danach Neustart'
             : `Danach: Pomodoro ${state.currentCycle + 1} von ${state.totalCycles}`;
-          el.compactPhaseText.textContent = 'Pause';
         }
 
         // Cycle dots
@@ -1174,12 +933,6 @@
         // Play / Pause icons
         el.playIcon.classList.toggle('hidden', state.isRunning);
         el.pauseIcon.classList.toggle('hidden', !state.isRunning);
-        el.compactPlayIcon.classList.toggle('hidden', state.isRunning);
-        el.compactPauseIcon.classList.toggle('hidden', !state.isRunning);
-
-        // Compact overtime break button vs skip button
-        el.compactSkipBtn.classList.toggle('hidden', state.isOvertime);
-        el.compactBreakBtn.classList.toggle('hidden', !state.isOvertime);
 
         // Cycle reset button visibility
         const showCycleReset = state.currentCycle > 1 || state.phase === 'shortBreak' || state.isOvertime;
@@ -1200,12 +953,9 @@
 
       // Event bindings
       el.playPauseBtn.addEventListener('click', togglePlayPause);
-      el.compactPlayPauseBtn.addEventListener('click', togglePlayPause);
       el.resetBtn.addEventListener('click', resetTimer);
       el.skipBtn.addEventListener('click', skipPhase);
-      el.compactSkipBtn.addEventListener('click', skipPhase);
       el.startBreakBtn.addEventListener('click', startBreakNow);
-      el.compactBreakBtn.addEventListener('click', startBreakNow);
       el.resetCycleBtn.addEventListener('click', resetCycle);
 
       el.testGongBtn.addEventListener('click', () => {
@@ -1244,18 +994,6 @@
         if (state.currentCycle > state.totalCycles) {
           state.currentCycle = state.totalCycles;
         }
-        saveState();
-        render();
-      });
-
-      el.compactToggleBtn.addEventListener('click', () => {
-        state.isCompact = true;
-        saveState();
-        render();
-      });
-
-      el.expandBtn.addEventListener('click', () => {
-        state.isCompact = false;
         saveState();
         render();
       });
